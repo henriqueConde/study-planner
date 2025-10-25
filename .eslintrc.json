@@ -1,0 +1,13 @@
+{
+  "overrides": [
+    {
+      "files": ["tailwind.config.ts"],
+      "rules": {
+        "@typescript-eslint/no-require-imports": "off",
+        "@typescript-eslint/no-var-requires": "off",
+        "import/no-require": "off",
+        "@typescript-eslint/no-restricted-imports": "off"
+      }
+    }
+  ]
+}
