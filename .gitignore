@@ -47,3 +47,5 @@ next-env.d.ts
 /.clerk/
 
 POSTGRES_SETUP.md
+
+documentation/*

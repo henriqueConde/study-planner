@@ -1,226 +1,151 @@
 "use client";
+import React from "react";
 import { useUser } from "@clerk/nextjs";
-import Image from "next/image";
-import { redirect } from "next/navigation";
+import { redirect, useRouter } from "next/navigation";
+import { useSubjects, useCreateSubject } from "@/services/subjects/queries";
 import {
+  AppBar,
   Box,
-  Container,
-  Typography,
   Button,
+  CircularProgress,
+  Container,
   Stack,
-  List,
-  ListItem,
-  ListItemText,
+  TextField,
+  Toolbar,
+  Typography,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Card,
+  CardContent,
   Chip,
-  Link,
 } from "@mui/material";
 
 export default function Home() {
   const { user } = useUser();
-  if (!user) {
-    redirect("/sign-in");
-  }
+  const router = useRouter();
+  if (!user) redirect("/sign-in");
+
+  const { data: subjects } = useSubjects();
+  // placeholder: later replace with recent contents endpoint
+
+  const [openSubject, setOpenSubject] = React.useState(false);
+  const [subjectName, setSubjectName] = React.useState("");
+  const [subjectColor, setSubjectColor] = React.useState("");
+  const [saving, setSaving] = React.useState(false);
+
+  const createSubjectMutation = useCreateSubject();
+  const createSubject = async () => {
+    setSaving(true);
+    try {
+      await createSubjectMutation.mutateAsync({
+        name: subjectName,
+        color: subjectColor || undefined,
+      });
+      setOpenSubject(false);
+      setSubjectName("");
+      setSubjectColor("");
+    } finally {
+      setSaving(false);
+    }
+  };
+
   return (
-    <Box
-      sx={{
-        minHeight: "100vh",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        p: { xs: 2, sm: 5 },
-        gap: 4,
-      }}
-    >
-      <Container
-        maxWidth="md"
-        sx={{
-          flex: 1,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <Stack spacing={4} alignItems="center" sx={{ width: "100%" }}>
-          <Image
-            src="/next.svg"
-            alt="Next.js logo"
-            width={180}
-            height={38}
-            priority
-            style={{ filter: "invert(0)" }}
-          />
+    <Box sx={{ minHeight: "100vh" }}>
+      <AppBar position="static" color="transparent" elevation={0}>
+        <Toolbar sx={{ justifyContent: "space-between" }}>
+          <Typography variant="h6">Study Planner</Typography>
+          <Stack direction="row" spacing={2}>
+            <Button onClick={() => router.push("/subjects")}>Subjects</Button>
+          </Stack>
+        </Toolbar>
+      </AppBar>
 
-          <List sx={{ textAlign: { xs: "center", sm: "left" } }}>
-            <ListItem
-              sx={{
-                flexDirection: "column",
-                alignItems: "flex-start",
-                p: 0,
-                mb: 1,
-              }}
-            >
-              <ListItemText
-                primary={
-                  <Typography variant="body2" component="span">
-                    Get started by editing{" "}
-                    <Chip
-                      label="src/app/page.tsx"
-                      size="small"
-                      sx={{
-                        fontFamily: "monospace",
-                        fontWeight: 600,
-                        backgroundColor: "rgba(0,0,0,0.05)",
-                        "& .MuiChip-label": {
-                          px: 1,
-                        },
-                      }}
-                    />
-                    .
-                  </Typography>
-                }
-              />
-            </ListItem>
-            <ListItem sx={{ p: 0 }}>
-              <ListItemText
-                primary={
-                  <Typography variant="body2">
-                    Save and see your changes instantly.
-                  </Typography>
-                }
-              />
-            </ListItem>
-          </List>
-
-          <Stack
-            direction={{ xs: "column", sm: "row" }}
-            spacing={2}
-            alignItems="center"
-            sx={{ width: "100%", justifyContent: "center" }}
-          >
-            <Button
-              variant="contained"
-              href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-              startIcon={
-                <Image
-                  src="/vercel.svg"
-                  alt="Vercel logomark"
-                  width={20}
-                  height={20}
-                  style={{ filter: "invert(0)" }}
-                />
-              }
-              sx={{
-                borderRadius: 6,
-                px: 3,
-                py: 1.5,
-                minWidth: { sm: 120 },
-              }}
-            >
-              Deploy now
+      <Container sx={{ py: 4 }}>
+        <Stack spacing={3}>
+          <Typography variant="h5">Welcome back</Typography>
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+            <Button variant="contained" onClick={() => setOpenSubject(true)}>
+              Create Subject
             </Button>
-            <Button
-              variant="outlined"
-              href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-              sx={{
-                borderRadius: 6,
-                px: 3,
-                py: 1.5,
-                minWidth: { sm: 176 },
-              }}
-            >
-              Read our docs
+            <Button variant="outlined" onClick={() => router.push("/subjects")}>
+              Go to Subjects
+            </Button>
+            <Button variant="outlined" disabled>
+              Create Content (pick a Subject)
             </Button>
           </Stack>
+
+          <Typography variant="subtitle1">Your Subjects</Typography>
+          {!subjects ? (
+            <CircularProgress size={20} />
+          ) : subjects.length === 0 ? (
+            <Typography variant="body2">
+              No subjects yet. Create one to start.
+            </Typography>
+          ) : (
+            <Stack direction="row" spacing={2} flexWrap="wrap">
+              {subjects.map(
+                (s: { id: string; name: string; color?: string }) => (
+                  <Card key={s.id} sx={{ minWidth: 260 }}>
+                    <CardContent>
+                      <Stack
+                        direction="row"
+                        justifyContent="space-between"
+                        alignItems="center"
+                      >
+                        <Typography variant="subtitle1">{s.name}</Typography>
+                        {s.color && <Chip size="small" label={s.color} />}
+                      </Stack>
+                      <Stack direction="row" spacing={1} sx={{ mt: 1 }}>
+                        <Button
+                          size="small"
+                          variant="contained"
+                          onClick={() => router.push(`/subjects/${s.id}`)}
+                        >
+                          Open
+                        </Button>
+                      </Stack>
+                    </CardContent>
+                  </Card>
+                ),
+              )}
+            </Stack>
+          )}
         </Stack>
       </Container>
 
-      <Box
-        component="footer"
-        sx={{
-          display: "flex",
-          gap: 3,
-          flexWrap: "wrap",
-          alignItems: "center",
-          justifyContent: "center",
-          mt: "auto",
-        }}
+      <Dialog
+        open={openSubject}
+        onClose={() => setOpenSubject(false)}
+        fullWidth
+        maxWidth="sm"
       >
-        <Link
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            gap: 1,
-            textDecoration: "none",
-            "&:hover": {
-              textDecoration: "underline",
-            },
-          }}
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          <Typography variant="body2">Learn</Typography>
-        </Link>
-        <Link
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            gap: 1,
-            textDecoration: "none",
-            "&:hover": {
-              textDecoration: "underline",
-            },
-          }}
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          <Typography variant="body2">Examples</Typography>
-        </Link>
-        <Link
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            gap: 1,
-            textDecoration: "none",
-            "&:hover": {
-              textDecoration: "underline",
-            },
-          }}
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          <Typography variant="body2">Go to nextjs.org →</Typography>
-        </Link>
-      </Box>
+        <DialogTitle>New Subject</DialogTitle>
+        <DialogContent>
+          <Stack spacing={2} sx={{ mt: 1 }}>
+            <TextField
+              label="Name"
+              value={subjectName}
+              onChange={(e) => setSubjectName(e.target.value)}
+              fullWidth
+            />
+            <TextField
+              label="Color (optional)"
+              value={subjectColor}
+              onChange={(e) => setSubjectColor(e.target.value)}
+              fullWidth
+            />
+          </Stack>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setOpenSubject(false)}>Cancel</Button>
+          <Button onClick={createSubject} disabled={!subjectName || saving}>
+            {saving ? <CircularProgress size={20} /> : "Create"}
+          </Button>
+        </DialogActions>
+      </Dialog>
     </Box>
   );
 }

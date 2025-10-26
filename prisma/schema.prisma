@@ -1,9 +1,6 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -16,10 +13,111 @@ datasource db {
 model User {
   id         String   @id @default(cuid())
   clerkId    String   @unique
-  email      String   @unique
+  email      String   // no @unique to avoid upsert collisions
   name       String
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
-  @@map("users") // Add this to explicitly name the table
+  subjects   Subject[]
+  tasks      Task[]
+
+  @@index([email]) // optional, handy for lookups
+  @@map("users")
+}
+
+enum ContentState {
+  Draft
+  Ready
+  InProgress
+  Completed
+}
+
+enum TaskKind {
+  Clarity
+  Production
+  Review
+}
+
+enum TaskStatus {
+  Todo
+  Doing
+  Done
+}
+
+enum TaskSubtype {
+  Shadowing
+  Writing
+  Drills
+}
+
+enum ReviewStatus {
+  Todo
+  Done
+}
+
+model Subject {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String
+  color     String?
+  createdAt DateTime @default(now())
+
+  user    User   @relation(fields: [userId], references: [id])
+  content Content[]
+  tasks   Task[]
+
+  @@map("subjects")
+}
+
+model Content {
+  id             String       @id @default(cuid())
+  subjectId      String
+  title          String
+  sourceUrl      String?
+  estConsumeMin  Int
+  state          ContentState @default(Draft)
+  createdAt      DateTime     @default(now())
+
+  subject     Subject    @relation(fields: [subjectId], references: [id])
+  tasks       Task[]
+  reviewPlans ReviewPlan[]
+
+  @@map("contents")
+}
+
+model Task {
+  id           String      @id @default(cuid())
+  userId       String
+  subjectId    String
+  contentId    String?
+  kind         TaskKind
+  subtype      TaskSubtype?
+  status       TaskStatus   @default(Todo)
+  dueAt        DateTime
+  durationMin  Int          @default(10)
+  meta         Json?
+  createdAt    DateTime     @default(now())
+  finishedAt   DateTime?
+
+  user      User     @relation(fields: [userId], references: [id])
+  subject   Subject  @relation(fields: [subjectId], references: [id])
+  content   Content? @relation(fields: [contentId], references: [id])
+
+  @@map("tasks")
+  @@index([userId])
+  @@index([subjectId])
+  @@index([contentId])
+}
+
+model ReviewPlan {
+  id        String        @id @default(cuid())
+  contentId String
+  step      Int
+  dueAt     DateTime
+  status    ReviewStatus  @default(Todo)
+
+  content Content @relation(fields: [contentId], references: [id])
+
+  @@map("review_plan")
+  @@index([contentId])
 }
