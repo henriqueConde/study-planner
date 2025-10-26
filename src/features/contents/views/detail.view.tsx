@@ -1,7 +1,3 @@
-"use client";
-import { useParams } from "next/navigation";
-import { useContent } from "@/services/contents/queries";
-import { useCompleteTask, useStartTask } from "@/services/tasks/queries";
 import {
   Box,
   Chip,
@@ -15,14 +11,29 @@ import {
   Card,
   CardContent,
 } from "@mui/material";
+import { ContentDetail } from "@/services/contents/dto";
 
-export default function ContentPage() {
-  const params = useParams();
-  const id = String(params?.id ?? "");
-  const { data, isLoading, error } = useContent(id);
-  const startTaskMutation = useStartTask(id);
-  const completeTaskMutation = useCompleteTask(id);
+type ContentDetailViewProps = {
+  data?: ContentDetail;
+  isLoading: boolean;
+  error: unknown;
+  clarityDone: boolean;
+  steps: string[];
+  activeStep: number;
+  startTask: (taskId?: string) => Promise<void>;
+  completeTask: (taskId?: string) => Promise<void>;
+};
 
+export function ContentDetailView({
+  data,
+  isLoading,
+  error,
+  clarityDone,
+  steps,
+  activeStep,
+  startTask,
+  completeTask,
+}: ContentDetailViewProps) {
   if (isLoading)
     return (
       <Box sx={{ p: 3 }}>
@@ -35,16 +46,6 @@ export default function ContentPage() {
         <Typography color="error">Failed to load</Typography>
       </Box>
     );
-
-  const clarityDone = (data.tasks.clarity?.[0]?.status ?? "Todo") === "Done";
-
-  const steps = ["Clarity", "Production", "Reviews"];
-  const activeStep = clarityDone ? 1 : 0;
-
-  const startTask = async (taskId: string) =>
-    startTaskMutation.mutateAsync(taskId);
-  const completeTask = async (taskId: string) =>
-    completeTaskMutation.mutateAsync(taskId);
 
   return (
     <Box sx={{ p: 3 }}>

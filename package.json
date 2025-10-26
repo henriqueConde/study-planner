@@ -24,7 +24,10 @@
     "create:prepush": "npx husky add .husky/pre-push \"npm run build\"",
     "create:hooks": "husky add .husky/pre-commit \"npx lint-staged\" && husky add .husky/pre-push \"npm run build\"",
     "lint": "next lint",
-    "lint:fix": "next lint --fix"
+    "lint:fix": "next lint --fix",
+    "test": "vitest",
+    "test:watch": "vitest --watch",
+    "test:ci": "vitest run --coverage"
   },
   "dependencies": {
     "@clerk/nextjs": "^6.11.0",
@@ -67,7 +70,16 @@
     "prettier": "^3.5.0",
     "prisma": "^6.3.0",
     "ts-node": "^10.9.2",
-    "typescript": "^5"
+    "typescript": "^5",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.0.1",
+    "@testing-library/user-event": "^14.6.1",
+    "msw": "^2.6.8",
+    "vitest": "^2.1.8",
+    "jsdom": "^25.0.1",
+    "@vitest/coverage-v8": "^2.1.8",
+    "@vitejs/plugin-react": "^4.3.2",
+    "vite-tsconfig-paths": "^4.3.2"
   },
   "lint-staged": {
     "src/**/*.{js,jsx,ts,tsx}": [
