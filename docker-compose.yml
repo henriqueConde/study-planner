@@ -1,29 +1,47 @@
 services:
   postgres_prod:
-    image: postgres:latest
+    image: postgres:15
     container_name: postgres_db_prod
     restart: unless-stopped
-    env_file:
-      - .env.db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-StudyPlanner1278}
+      POSTGRES_DB: study_planner_prod
     ports:
-      - "${POSTGRES_PORT_PROD}:5432"
+      - "5433:5432"
     volumes:
       - postgres_data_prod:/var/lib/postgresql/data
     profiles:
       - prod
 
   postgres_dev:
-    image: postgres:latest
+    image: postgres:15
     container_name: postgres_db_dev
     restart: unless-stopped
-    env_file:
-      - .env.db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-StudyPlanner1278}
+      POSTGRES_DB: study_planner_dev
     ports:
-      - "${POSTGRES_PORT_DEV}:5432"
+      - "5432:5432"
     volumes:
       - postgres_data_dev:/var/lib/postgresql/data
     profiles:
       - dev
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin_study_planner
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@studyplanner.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "5051:80"
+    profiles:
+      - dev
+    depends_on:
+      - postgres_dev
 
 volumes:
   postgres_data_prod:

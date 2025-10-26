@@ -2,7 +2,15 @@ import { SignIn } from "@clerk/nextjs";
 
 const SignInPage = () => {
   return (
-    <div className="h-[calc(100vh-60px)] w-full flex items-center justify-center">
+    <div
+      style={{
+        height: "calc(100vh - 60px)",
+        width: "100%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
       <SignIn
         afterSignOutUrl={"/new-user"}
         forceRedirectUrl={"/new-user"}

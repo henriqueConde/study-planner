@@ -2,6 +2,18 @@
 import { useUser } from "@clerk/nextjs";
 import Image from "next/image";
 import { redirect } from "next/navigation";
+import {
+  Box,
+  Container,
+  Typography,
+  Button,
+  Stack,
+  List,
+  ListItem,
+  ListItemText,
+  Chip,
+  Link,
+} from "@mui/material";
 
 export default function Home() {
   const { user } = useUser();
@@ -9,59 +21,149 @@ export default function Home() {
     redirect("/sign-in");
   }
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <Box
+      sx={{
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        p: { xs: 2, sm: 5 },
+        gap: 4,
+      }}
+    >
+      <Container
+        maxWidth="md"
+        sx={{
+          flex: 1,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <Stack spacing={4} alignItems="center" sx={{ width: "100%" }}>
+          <Image
+            src="/next.svg"
+            alt="Next.js logo"
+            width={180}
+            height={38}
+            priority
+            style={{ filter: "invert(0)" }}
+          />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          <List sx={{ textAlign: { xs: "center", sm: "left" } }}>
+            <ListItem
+              sx={{
+                flexDirection: "column",
+                alignItems: "flex-start",
+                p: 0,
+                mb: 1,
+              }}
+            >
+              <ListItemText
+                primary={
+                  <Typography variant="body2" component="span">
+                    Get started by editing{" "}
+                    <Chip
+                      label="src/app/page.tsx"
+                      size="small"
+                      sx={{
+                        fontFamily: "monospace",
+                        fontWeight: 600,
+                        backgroundColor: "rgba(0,0,0,0.05)",
+                        "& .MuiChip-label": {
+                          px: 1,
+                        },
+                      }}
+                    />
+                    .
+                  </Typography>
+                }
+              />
+            </ListItem>
+            <ListItem sx={{ p: 0 }}>
+              <ListItemText
+                primary={
+                  <Typography variant="body2">
+                    Save and see your changes instantly.
+                  </Typography>
+                }
+              />
+            </ListItem>
+          </List>
+
+          <Stack
+            direction={{ xs: "column", sm: "row" }}
+            spacing={2}
+            alignItems="center"
+            sx={{ width: "100%", justifyContent: "center" }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
+            <Button
+              variant="contained"
+              href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+              target="_blank"
+              rel="noopener noreferrer"
+              startIcon={
+                <Image
+                  src="/vercel.svg"
+                  alt="Vercel logomark"
+                  width={20}
+                  height={20}
+                  style={{ filter: "invert(0)" }}
+                />
+              }
+              sx={{
+                borderRadius: 6,
+                px: 3,
+                py: 1.5,
+                minWidth: { sm: 120 },
+              }}
+            >
+              Deploy now
+            </Button>
+            <Button
+              variant="outlined"
+              href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+              target="_blank"
+              rel="noopener noreferrer"
+              sx={{
+                borderRadius: 6,
+                px: 3,
+                py: 1.5,
+                minWidth: { sm: 176 },
+              }}
+            >
+              Read our docs
+            </Button>
+          </Stack>
+        </Stack>
+      </Container>
+
+      <Box
+        component="footer"
+        sx={{
+          display: "flex",
+          gap: 3,
+          flexWrap: "wrap",
+          alignItems: "center",
+          justifyContent: "center",
+          mt: "auto",
+        }}
+      >
+        <Link
           href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
           target="_blank"
           rel="noopener noreferrer"
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            gap: 1,
+            textDecoration: "none",
+            "&:hover": {
+              textDecoration: "underline",
+            },
+          }}
         >
           <Image
             aria-hidden
@@ -70,13 +172,21 @@ export default function Home() {
             width={16}
             height={16}
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
+          <Typography variant="body2">Learn</Typography>
+        </Link>
+        <Link
           href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
           target="_blank"
           rel="noopener noreferrer"
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            gap: 1,
+            textDecoration: "none",
+            "&:hover": {
+              textDecoration: "underline",
+            },
+          }}
         >
           <Image
             aria-hidden
@@ -85,13 +195,21 @@ export default function Home() {
             width={16}
             height={16}
           />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
+          <Typography variant="body2">Examples</Typography>
+        </Link>
+        <Link
           href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
           target="_blank"
           rel="noopener noreferrer"
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            gap: 1,
+            textDecoration: "none",
+            "&:hover": {
+              textDecoration: "underline",
+            },
+          }}
         >
           <Image
             aria-hidden
@@ -100,9 +218,9 @@ export default function Home() {
             width={16}
             height={16}
           />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+          <Typography variant="body2">Go to nextjs.org →</Typography>
+        </Link>
+      </Box>
+    </Box>
   );
 }
