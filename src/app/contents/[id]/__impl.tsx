@@ -110,39 +110,32 @@ export default function ContentPage() {
               />
             </Stack>
             <Stack spacing={1} sx={{ mt: 2 }}>
-              {data.tasks.production.map(
-                (t: {
-                  id: string;
-                  subtype: string;
-                  durationMin: number;
-                  status: string;
-                }) => (
-                  <Stack
-                    key={t.id}
-                    direction="row"
-                    alignItems="center"
-                    spacing={2}
+              {data.tasks.production.map((t) => (
+                <Stack
+                  key={t.id}
+                  direction="row"
+                  alignItems="center"
+                  spacing={2}
+                >
+                  <Chip label={t.subtype} size="small" />
+                  <Chip label={`${t.durationMin} min`} size="small" />
+                  <Chip label={t.status} size="small" />
+                  <Button
+                    variant="contained"
+                    onClick={() => startTask(t.id)}
+                    disabled={!clarityDone}
                   >
-                    <Chip label={t.subtype} size="small" />
-                    <Chip label={`${t.durationMin} min`} size="small" />
-                    <Chip label={t.status} size="small" />
-                    <Button
-                      variant="contained"
-                      onClick={() => startTask(t.id)}
-                      disabled={!clarityDone}
-                    >
-                      Start
-                    </Button>
-                    <Button
-                      variant="outlined"
-                      onClick={() => completeTask(t.id)}
-                      disabled={!clarityDone}
-                    >
-                      Complete
-                    </Button>
-                  </Stack>
-                ),
-              )}
+                    Start
+                  </Button>
+                  <Button
+                    variant="outlined"
+                    onClick={() => completeTask(t.id)}
+                    disabled={!clarityDone}
+                  >
+                    Complete
+                  </Button>
+                </Stack>
+              ))}
             </Stack>
           </CardContent>
         </Card>
@@ -152,37 +145,31 @@ export default function ContentPage() {
           <CardContent>
             <Typography variant="subtitle1">Reviews</Typography>
             <Stack spacing={1} sx={{ mt: 2 }}>
-              {data.tasks.review.map(
-                (t: {
-                  id: string;
-                  meta?: { step?: number };
-                  status: string;
-                }) => (
-                  <Stack
-                    key={t.id}
-                    direction="row"
-                    alignItems="center"
-                    spacing={2}
+              {data.tasks.review.map((t) => (
+                <Stack
+                  key={t.id}
+                  direction="row"
+                  alignItems="center"
+                  spacing={2}
+                >
+                  <Chip label={`Step ${t.meta?.step ?? "?"}`} size="small" />
+                  <Chip label={t.status} size="small" />
+                  <Button
+                    variant="contained"
+                    onClick={() => startTask(t.id)}
+                    disabled={!clarityDone}
                   >
-                    <Chip label={`Step ${t.meta?.step ?? "?"}`} size="small" />
-                    <Chip label={t.status} size="small" />
-                    <Button
-                      variant="contained"
-                      onClick={() => startTask(t.id)}
-                      disabled={!clarityDone}
-                    >
-                      Start
-                    </Button>
-                    <Button
-                      variant="outlined"
-                      onClick={() => completeTask(t.id)}
-                      disabled={!clarityDone}
-                    >
-                      Complete
-                    </Button>
-                  </Stack>
-                ),
-              )}
+                    Start
+                  </Button>
+                  <Button
+                    variant="outlined"
+                    onClick={() => completeTask(t.id)}
+                    disabled={!clarityDone}
+                  >
+                    Complete
+                  </Button>
+                </Stack>
+              ))}
             </Stack>
           </CardContent>
         </Card>

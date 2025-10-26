@@ -5,12 +5,12 @@ import { NextRequest } from "next/server";
 
 export async function GET(
   _req: NextRequest,
-  { params }: { params: { id: string } },
+  { params }: { params: Promise<{ id: string }> },
 ) {
   const { userId } = await auth();
   if (!userId) return new Response("Unauthorized", { status: 401 });
 
-  const id = params.id;
+  const { id } = await params;
   const content = await (prisma as any).content.findFirst({
     where: { id },
     include: {

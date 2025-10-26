@@ -86,31 +86,29 @@ export default function Home() {
             </Typography>
           ) : (
             <Stack direction="row" spacing={2} flexWrap="wrap">
-              {subjects.map(
-                (s: { id: string; name: string; color?: string }) => (
-                  <Card key={s.id} sx={{ minWidth: 260 }}>
-                    <CardContent>
-                      <Stack
-                        direction="row"
-                        justifyContent="space-between"
-                        alignItems="center"
+              {subjects.map((s) => (
+                <Card key={s.id} sx={{ minWidth: 260 }}>
+                  <CardContent>
+                    <Stack
+                      direction="row"
+                      justifyContent="space-between"
+                      alignItems="center"
+                    >
+                      <Typography variant="subtitle1">{s.name}</Typography>
+                      {s.color && <Chip size="small" label={s.color} />}
+                    </Stack>
+                    <Stack direction="row" spacing={1} sx={{ mt: 1 }}>
+                      <Button
+                        size="small"
+                        variant="contained"
+                        onClick={() => router.push(`/subjects/${s.id}`)}
                       >
-                        <Typography variant="subtitle1">{s.name}</Typography>
-                        {s.color && <Chip size="small" label={s.color} />}
-                      </Stack>
-                      <Stack direction="row" spacing={1} sx={{ mt: 1 }}>
-                        <Button
-                          size="small"
-                          variant="contained"
-                          onClick={() => router.push(`/subjects/${s.id}`)}
-                        >
-                          Open
-                        </Button>
-                      </Stack>
-                    </CardContent>
-                  </Card>
-                ),
-              )}
+                        Open
+                      </Button>
+                    </Stack>
+                  </CardContent>
+                </Card>
+              ))}
             </Stack>
           )}
         </Stack>

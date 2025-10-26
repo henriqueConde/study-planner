@@ -4,13 +4,14 @@ import { prisma } from "../../../../../../utils/db";
 
 export async function POST(
   req: Request,
-  { params }: { params: { id: string } },
+  { params }: { params: Promise<{ id: string }> },
 ) {
   const { userId } = await auth();
   if (!userId) return new Response("Unauthorized", { status: 401 });
 
+  const { id } = await params;
   const task = await (prisma as any).task.findUnique({
-    where: { id: params.id },
+    where: { id },
   });
   if (!task) return new Response("Not found", { status: 404 });
 

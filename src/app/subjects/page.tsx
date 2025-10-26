@@ -32,11 +32,11 @@ export default function SubjectsIndex() {
         <CircularProgress />
       ) : error ? (
         <Typography color="error">Failed to load</Typography>
-      ) : data.length === 0 ? (
+      ) : !data || data.length === 0 ? (
         <Typography>No subjects yet.</Typography>
       ) : (
         <Stack direction="row" spacing={2} flexWrap="wrap">
-          {data.map((s: { id: string; name: string; color?: string }) => (
+          {data.map((s) => (
             <Card key={s.id} sx={{ minWidth: 260 }}>
               <CardContent>
                 <Typography variant="subtitle1">{s.name}</Typography>
