@@ -1,5 +1,6 @@
-import HomeContainer from "@/features/home/containers/home.container";
+import { redirect } from "next/navigation";
 
 export default function Home() {
-  return <HomeContainer />;
+  redirect("/today");
+  return null;
 }

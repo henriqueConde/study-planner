@@ -20,6 +20,7 @@ model User {
 
   subjects   Subject[]
   tasks      Task[]
+  settings   Settings?
 
   @@index([email]) // optional, handy for lookups
   @@map("users")
@@ -120,4 +121,14 @@ model ReviewPlan {
 
   @@map("review_plan")
   @@index([contentId])
+}
+
+model Settings {
+  userId       String   @id
+  timezone     String   @default("Europe/Lisbon")
+  studyWindows Json     @default("[]")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("settings")
 }
