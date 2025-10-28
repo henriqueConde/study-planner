@@ -1,12 +1,14 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { useTodayPlan } from "@/services/plan/queries";
 import { useCompleteTask, useStartTask } from "@/services/tasks/queries";
 import type { TodayTask } from "../views/today.view";
 import { DateTime } from "luxon";
 
 export function useToday() {
+  const router = useRouter();
   const { data, isLoading } = useTodayPlan();
   const [filters, setFilters] = useState({
     clarity: true,
@@ -69,6 +71,7 @@ export function useToday() {
 
   const onStart = async (id: string) => {
     await startMutation.mutateAsync(id);
+    router.push(`/session/${id}?from=/today`);
   };
   const onComplete = async (id: string) => {
     await completeMutation.mutateAsync(id);

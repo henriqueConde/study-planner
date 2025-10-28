@@ -103,6 +103,7 @@ model Task {
   user      User     @relation(fields: [userId], references: [id])
   subject   Subject  @relation(fields: [subjectId], references: [id])
   content   Content? @relation(fields: [contentId], references: [id])
+  artifacts Artifact[]
 
   @@map("tasks")
   @@index([userId])
@@ -121,6 +122,21 @@ model ReviewPlan {
 
   @@map("review_plan")
   @@index([contentId])
+}
+
+model Artifact {
+  id        String   @id @default(cuid())
+  taskId    String
+  type      String   // "Text" | "Audio" | "Quiz"
+  url       String?
+  text      String?
+  score     Int?
+  createdAt DateTime @default(now())
+
+  task Task @relation(fields: [taskId], references: [id])
+
+  @@map("artifacts")
+  @@index([taskId])
 }
 
 model Settings {

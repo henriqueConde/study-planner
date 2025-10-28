@@ -1,6 +1,20 @@
 import { http, HttpResponse } from "msw";
 
 export const handlers = [
+  http.get("/api/tasks/:id", ({ params }: { params: { id: string } }) => {
+    const id = String(params.id);
+    return HttpResponse.json({
+      id,
+      kind: "Production",
+      subtype: "Shadowing",
+      status: "Doing",
+      dueAt: new Date().toISOString(),
+      durationMin: 10,
+      contentId: "c1",
+      subjectName: "Lang",
+      contentTitle: "Lesson 1",
+    });
+  }),
   http.get("/api/subjects", () => {
     return HttpResponse.json([
       { id: "s1", name: "Math" },
@@ -56,4 +70,8 @@ export const handlers = [
   }),
   http.post("/api/tasks/:id/start", () => HttpResponse.json({ ok: true })),
   http.post("/api/tasks/:id/complete", () => HttpResponse.json({ ok: true })),
+  http.post("/api/tasks/:id/artifacts", async () =>
+    HttpResponse.json({ id: "a1", url: "/uploads/audio/a1.webm" }),
+  ),
+  http.delete("/api/artifacts/:id", () => HttpResponse.json({ ok: true })),
 ];

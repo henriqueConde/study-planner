@@ -129,6 +129,19 @@ export function ContentDetailView({
                     Start
                   </Button>
                   <Button
+                    variant="contained"
+                    color="success"
+                    onClick={() => {
+                      void startTask(t.id);
+                      window.location.assign(
+                        `/session/${t.id}?from=/contents/${data.id}`,
+                      );
+                    }}
+                    disabled={!clarityDone}
+                  >
+                    Start Session
+                  </Button>
+                  <Button
                     variant="outlined"
                     onClick={() => completeTask(t.id)}
                     disabled={!clarityDone}
@@ -161,6 +174,19 @@ export function ContentDetailView({
                     disabled={!clarityDone}
                   >
                     Start
+                  </Button>
+                  <Button
+                    variant="contained"
+                    color="success"
+                    onClick={() => {
+                      void startTask(t.id);
+                      window.location.assign(
+                        `/session/${t.id}?from=/contents/${data.id}`,
+                      );
+                    }}
+                    disabled={!clarityDone}
+                  >
+                    Start Session
                   </Button>
                   <Button
                     variant="outlined"
